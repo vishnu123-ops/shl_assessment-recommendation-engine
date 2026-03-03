@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHL Assessment Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>SHL Assessment Recommendation Engine 🚀</h1>
+
+    <input type="text" id="skills" placeholder="Enter skills (e.g. python machine learning)">
+    <input type="text" id="job_role" placeholder="Job Role (optional)">
+    <input type="text" id="level" placeholder="Level (optional)">
+    <input type="number" id="top_n" value="3">
+
+    <button onclick="getRecommendations()">Recommend</button>
+
+    <div id="results"></div>
+</div>
+
+<script>
+async function getRecommendations() {
+    const response = await fetch("/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            skills: document.getElementById("skills").value,
+            job_role: document.getElementById("job_role").value,
+            level: document.getElementById("level").value,
+            top_n: document.getElementById("top_n").value
+        })
+    });
+
+    const data = await response.json();
+
+    let output = "<h2>Recommendations:</h2>";
+    data.recommendations.forEach(item => {
+        output += `
+            <div class="card">
+                <h3>${item.assessment_name}</h3>
+                <p>Role: ${item.job_role}</p>
+                <p>Level: ${item.level}</p>
+                <p>Score: ${item.score.toFixed(2)}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("results").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

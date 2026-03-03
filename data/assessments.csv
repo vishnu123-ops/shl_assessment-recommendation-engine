@@ -1,0 +1,8 @@
+assessment_name,skills,job_role,level
+Python Coding Test,python programming software development,Software Engineer,beginner
+Advanced Python Test,python advanced backend api,Software Engineer,advanced
+SQL Assessment,sql database queries data analysis,Data Analyst,beginner
+Data Science Test,python ml statistics data science,Data Scientist,intermediate
+Java Developer Test,java spring backend,Software Engineer,intermediate
+Frontend Test,html css javascript react,Frontend Developer,beginner
+DevOps Test,aws docker kubernetes ci cd,DevOps Engineer,intermediate
